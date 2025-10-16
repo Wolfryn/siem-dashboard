@@ -1,0 +1,2 @@
+Oct 11 14:22:10 localhost kernel: [12345.678901] USB disconnect, address 2
+Oct 14 09:33:44 localhost kernel: [23456.789012] Out of memory: Kill process 1234 (myapp) score 123 or sacrifice child

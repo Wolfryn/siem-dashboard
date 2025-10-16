@@ -1,0 +1,3 @@
+Oct 10 12:00:01 localhost sshd[1234]: Accepted password for wolf from 192.168.1.5 port 22 ssh2
+Oct 12 15:03:11 localhost sshd[2345]: Failed password for root from 192.168.1.10 port 56214 ssh2
+Oct 13 08:11:00 localhost sudo: wolf : TTY=pts/1 ; PWD=/home/wolf ; USER=root ; COMMAND=/usr/bin/apt update

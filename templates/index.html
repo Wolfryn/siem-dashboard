@@ -1,0 +1,67 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIEM Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>🔐 Local SIEM Dashboard</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/alerts">Alerts</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="controls">
+      <form method="get">
+        <label>From:</label>
+        <input type="date" name="start_date" value="{{ start_date }}" />
+
+        <label>To:</label>
+        <input type="date" name="end_date" value="{{ end_date }}" />
+
+        <button type="submit">Apply Filter</button>
+      </form>
+    </section>
+
+    <section>
+      {% if logs %}
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th width="20%">Timestamp</th>
+              <th width="15%">Source File</th>
+              <th width="65%">Message</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in logs %}
+              <tr>
+                <td>{{ log.timestamp }}</td>
+                <td>{{ log.filename }}</td>
+                <td><pre style="white-space: pre-wrap; margin: 0;">{{ log.content }}</pre></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No logs found matching your criteria.</p>
+      {% endif %}
+    </section>
+
+    <section class="pagination">
+      {% if page > 1 %}
+        <a href="?page={{ page - 1 }}&start_date={{ start_date }}&end_date={{ end_date }}">Previous</a>
+      {% endif %}
+      Page {{ page }} of {{ total_pages }}
+      {% if page < total_pages %}
+        <a href="?page={{ page + 1 }}&start_date={{ start_date }}&end_date={{ end_date }}">Next</a>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
