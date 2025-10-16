@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+env/
+venv/
+.vscode/
+.idea/
+.DS_Store
+*.log
+/logs/*
+!/logs/example_log_samples_here*.log
